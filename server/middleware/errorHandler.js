@@ -1,0 +1,15 @@
+/**
+ * Centralized Global Error Handling Middleware
+ */
+export const errorHandler = (err, req, res, next) => {
+  const statusCode = res.statusCode !== 200 ? res.statusCode : (err.statusCode || 500);
+
+  res.status(statusCode).json({
+    success: false,
+    message: err.message || 'Internal Server Error',
+    ...(process.env.NODE_ENV !== 'production' && { stack: err.stack }),
+    timestamp: new Date().toISOString()
+  });
+};
+
+export default errorHandler;
